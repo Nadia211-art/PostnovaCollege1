@@ -1,0 +1,56 @@
+﻿<Page x:Class="PostnovaCollege1.Pages.JournalPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PostnovaCollege1.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="370" d:DesignWidth="400"
+       Title="JournalPage">
+
+    <Grid  >
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+
+        <ListView Grid.ColumnSpan="3">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Id" DisplayMemberBinding="{Binding ID}"/>
+                    <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding DateEvent}"/>
+                    <GridViewColumn Header="Оценка" DisplayMemberBinding="{Binding Mark}"/>
+                    <GridViewColumn Header="Активности" DisplayMemberBinding="{Binding Activity}"/>
+                    <GridViewColumn Header="Группа" DisplayMemberBinding="{Binding Group}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        
+        <TextBlock Grid.Row="2" Text="Выберите дату" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <DatePicker Name="DateEventDp" Grid.Row="2" Grid.Column="2" />
+        <TextBlock Grid.Row="3" Text="Выберите специальность" VerticalAlignment="Center" HorizontalAlignment="Center"  />
+        <TextBlock Grid.Row="3" Grid.Column="2" Text="Выберите направление" VerticalAlignment="Center" HorizontalAlignment="Center"  />
+        <ComboBox Name="SpecialCmb"  Grid.Row="4"  Margin="5"/>
+        <ComboBox Name="DirectionCmb"  Grid.Row="4" Grid.Column="2" Margin="5"/>
+        <TextBlock Grid.Row="5" Text="Выберите группу" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <ComboBox Name="GroupCmb"  Grid.Row="6" Margin="5"/>
+        <TextBlock Grid.Row="5" Grid.Column="2" Text="Выберите активность" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <ComboBox Name="ActivityCmb"  Grid.Row="6" Margin="5" Grid.Column="2"/>
+        <TextBlock Grid.Row="7" Text="Введите балл" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBox Name="MarkTb" Grid.Row="7" Grid.Column="1" />
+        <Button Name="AddBtn" Grid.Row="7" Grid.Column="2" Content="Добавить" Margin="5" Click="AddBtn_Click"/>
+    </Grid>
+</Page>
